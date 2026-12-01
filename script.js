@@ -643,3 +643,26 @@ function showPage(p){
 
 initNav();
 showHome();
+// OCULTAR BOTÃO QUANDO O APP JÁ ESTIVER INSTALADO
+
+const installBtn = document.getElementById("installAppBtn");
+
+function verificarInstalacao() {
+    const instalado =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+
+    if (instalado && installBtn) {
+        installBtn.style.display = "none";
+    }
+}
+
+// Verifica ao abrir o aplicativo
+verificarInstalacao();
+
+// Verifica quando o Android conclui a instalação
+window.addEventListener("appinstalled", () => {
+    if (installBtn) {
+        installBtn.style.display = "none";
+    }
+});
