@@ -1,6 +1,6 @@
 {
-  "name": "Plataforma Medicina ENEM",
-  "short_name": "Medicina ENEM",
+  "name": "Plataforma Engenharia ENEM",
+  "short_name": "Engenharia ENEM",
   "description": "Minha plataforma pessoal de estudos para o ENEM.",
   "start_url": "./",
   "scope": "./",
