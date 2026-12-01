@@ -651,82 +651,63 @@ let deferredPrompt = null;
 
 const installBtn = document.getElementById("installAppBtn");
 
-// Verifica se o aplicativo já está instalado
+// Verifica se já está instalado
 function verificarInstalacao() {
+
     const instalado =
-        window.matchMedia("(display-mode: standalone)").matches ||
-        window.navigator.standalone === true;
+        window.matchMedia("(display-mode: standalone)").matches;
 
     if (instalado && installBtn) {
         installBtn.style.display = "none";
     }
 }
 
-// Verifica ao abrir o aplicativo
 verificarInstalacao();
 
 // Detecta quando o navegador permite instalar
 window.addEventListener("beforeinstallprompt", (event) => {
+
     event.preventDefault();
     deferredPrompt = event;
+
 });
 
-// Detecta quando a instalação é concluída
+// Detecta quando a instalação termina
 window.addEventListener("appinstalled", () => {
+
     deferredPrompt = null;
 
     if (installBtn) {
         installBtn.style.display = "none";
     }
+
 });
 
-// Ação do botão BAIXAR APP
+// Clique no botão
 if (installBtn) {
+
     installBtn.addEventListener("click", async () => {
 
-        // Se já estiver instalado, esconde o botão
-        const instalado =
-            window.matchMedia("(display-mode: standalone)").matches ||
-            window.navigator.standalone === true;
+        if (!deferredPrompt) {
 
-        if (instalado) {
-            installBtn.style.display = "none";
-            return;
-        }
-
-        // Instalação pelo Android ou navegador compatível
-        if (deferredPrompt) {
-            deferredPrompt.prompt();
-
-            const resultado = await deferredPrompt.userChoice;
-
-            if (resultado.outcome === "accepted") {
-                installBtn.style.display = "none";
-            }
-
-            deferredPrompt = null;
-            return;
-        }
-
-        // Instruções para iPhone
-        const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-
-        if (isIOS) {
             alert(
-                "Para instalar o aplicativo:\n\n" +
-                "1. Abra o site pelo Safari.\n" +
-                "2. Toque no botão Compartilhar.\n" +
-                "3. Selecione Adicionar à Tela de Início.\n" +
-                "4. Toque em Adicionar."
+                "A instalação ainda não está disponível. " +
+                "Aguarde o navegador reconhecer o aplicativo."
             );
+
             return;
         }
 
-        // Caso o navegador ainda não permita a instalação
-        alert(
-            "A instalação ainda não está disponível.\n\n" +
-            "Verifique se está usando um navegador compatível " +
-            "e se o site está atualizado."
-        );
+        deferredPrompt.prompt();
+
+        const resultado = await deferredPrompt.userChoice;
+
+        if (resultado.outcome === "accepted") {
+            installBtn.style.display = "none";
+        }
+
+        deferredPrompt = null;
+
     });
+
 }
