@@ -1,1 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#343A40"/>
 
+  <circle cx="256" cy="235" r="145" fill="#FFFFFF"/>
+
+  <path d="M256 105
+           L292 205
+           L400 205
+           L313 270
+           L347 375
+           L256 310
+           L165 375
+           L199 270
+           L112 205
+           L220 205 Z"
+        fill="#A9C7E8"/>
+
+  <text x="256" y="445"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="49"
+        font-weight="bold"
+        fill="#FFFFFF">
+    ENEM
+  </text>
+</svg>
