@@ -1,4 +1,4 @@
-const CACHE_NAME = "engenharia-enem-v3";
+const CACHE_NAME = "engenharia-enem-v4";
 
 const FILES_TO_CACHE = [
     "./",
@@ -6,9 +6,7 @@ const FILES_TO_CACHE = [
     "./style.css",
     "./script.js",
     "./manifest.json",
-    "./icon-180.png",
-    "./icon-192.png",
-    "./icon-512.png"
+    "./icon.svg"
 ];
 
 // INSTALAÇÃO E CACHE
