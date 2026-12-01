@@ -4,42 +4,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#343A40">
-    
+
     <title>Plataforma Engenharia ENEM</title>
 
+    <!-- CONFIGURAÇÕES DO APLICATIVO -->
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icon-180.png">
+
+    <meta name="theme-color" content="#343A40">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Medicina ENEM">
+
+    <!-- FONTES -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="./style.css">
 </head>
 
-    <script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./service-worker.js")
-        .catch(error => console.error("Erro ao registrar o Service Worker:", error));
-    });
-  }
-</script>
-    
 <body>
 
     <div class="app">
 
         <aside class="sidebar">
 
+            <button id="installAppBtn" class="install-app-btn">
+                <span>↓</span>
+                BAIXAR APP
+            </button>
+
             <div class="brand-area">
+
                 <div class="brand">
-                    Plataforma <span>ENGENHARIA</span>
+                    Plataforma <span>Engenharia</span>
                     <br>
                     ENEM
                 </div>
 
                 <p class="tagline">Meu caminho até a aprovação.</p>
+
             </div>
 
             <div class="navlabel">MENU PRINCIPAL</div>
@@ -71,7 +77,22 @@
 
     </div>
 
-    <script src="script.js"></script>
+    <!-- JAVASCRIPT PRINCIPAL -->
+    <script src="./script.js"></script>
+
+    <!-- REGISTRO DO SERVICE WORKER -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", async () => {
+                try {
+                    await navigator.serviceWorker.register("./service-worker.js");
+                    console.log("Service Worker registrado!");
+                } catch (error) {
+                    console.error("Erro ao registrar Service Worker:", error);
+                }
+            });
+        }
+    </script>
 
 </body>
 </html>
