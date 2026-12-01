@@ -643,10 +643,15 @@ function showPage(p){
 
 initNav();
 showHome();
-// OCULTAR BOTÃO QUANDO O APP JÁ ESTIVER INSTALADO
+// =====================================
+// INSTALAÇÃO DO APLICATIVO
+// =====================================
+
+let deferredPrompt = null;
 
 const installBtn = document.getElementById("installAppBtn");
 
+// Verifica se o aplicativo já está instalado
 function verificarInstalacao() {
     const instalado =
         window.matchMedia("(display-mode: standalone)").matches ||
@@ -660,9 +665,68 @@ function verificarInstalacao() {
 // Verifica ao abrir o aplicativo
 verificarInstalacao();
 
-// Verifica quando o Android conclui a instalação
+// Detecta quando o navegador permite instalar
+window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+});
+
+// Detecta quando a instalação é concluída
 window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+
     if (installBtn) {
         installBtn.style.display = "none";
     }
 });
+
+// Ação do botão BAIXAR APP
+if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+
+        // Se já estiver instalado, esconde o botão
+        const instalado =
+            window.matchMedia("(display-mode: standalone)").matches ||
+            window.navigator.standalone === true;
+
+        if (instalado) {
+            installBtn.style.display = "none";
+            return;
+        }
+
+        // Instalação pelo Android ou navegador compatível
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+
+            const resultado = await deferredPrompt.userChoice;
+
+            if (resultado.outcome === "accepted") {
+                installBtn.style.display = "none";
+            }
+
+            deferredPrompt = null;
+            return;
+        }
+
+        // Instruções para iPhone
+        const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+        if (isIOS) {
+            alert(
+                "Para instalar o aplicativo:\n\n" +
+                "1. Abra o site pelo Safari.\n" +
+                "2. Toque no botão Compartilhar.\n" +
+                "3. Selecione Adicionar à Tela de Início.\n" +
+                "4. Toque em Adicionar."
+            );
+            return;
+        }
+
+        // Caso o navegador ainda não permita a instalação
+        alert(
+            "A instalação ainda não está disponível.\n\n" +
+            "Verifique se está usando um navegador compatível " +
+            "e se o site está atualizado."
+        );
+    });
+}
