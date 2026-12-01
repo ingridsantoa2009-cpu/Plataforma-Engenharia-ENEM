@@ -799,3 +799,52 @@ h1 {
     display: none;
   }
 }
+/* =================================
+   BOTÃO BAIXAR APP
+   ================================= */
+
+.sidebar .install-app-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 40px;
+
+    margin: 0 8px 0 0;
+    padding: 10px 14px;
+
+    background: #A9C7E8 !important;
+    color: #303238 !important;
+
+    border: none !important;
+    border-radius: 10px;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: background .2s ease, transform .2s ease;
+}
+
+.sidebar .install-app-btn span {
+    display: inline-block;
+    font-size: 17px;
+    color: #303238 !important;
+}
+
+.sidebar .install-app-btn:hover {
+    background: #8FB5DF !important;
+    transform: translateY(-2px);
+}
+
+/* NÃO MOSTRAR QUANDO INSTALADO */
+.sidebar .install-app-btn.installed {
+    display: none !important;
+}
