@@ -189,7 +189,7 @@ const redacao=[
 ["Domínio da Norma Culta (Competência 1)","Concordância Verbal e Nominal","Regência Verbal e Nominal","Crase","Pontuação","Ortografia e Acentuação","Uso Adequado de Pronomes","Paralelismo Sintático e Semântico"]
 ];
 
-const keys=Object.keys(data), storeKey="plataformaMedicinaEnem_v1";
+const keys=Object.keys(data), storeKey="plataformaEngenhariaEnem_v1";
 let state=JSON.parse(localStorage.getItem(storeKey)||'{"checks":{},"links":[]}');
 
 function save(){
@@ -256,7 +256,7 @@ function showHome(){
     <div class="date" id="today"></div>
   </div>
 
-  <h1>Um passo de cada vez.</h1>
+  <h1>Bem-Vindo, João! .</h1>
   <p class="subtitle">Organize seus estudos, acompanhe seu progresso e mantenha o foco no seu objetivo.</p>
 
   <section class="hero">
