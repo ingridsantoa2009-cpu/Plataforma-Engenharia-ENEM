@@ -1,26 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="110" fill="#343A40"/>
 
-  <circle cx="256" cy="235" r="145" fill="#FFFFFF"/>
+  <defs>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
 
-  <path d="M256 105
-           L292 205
-           L400 205
-           L313 270
-           L347 375
-           L256 310
-           L165 375
-           L199 270
-           L112 205
-           L220 205 Z"
+  <!-- Fundo -->
+  <rect width="512" height="512" rx="90" fill="#202630"/>
+
+  <!-- Sombra -->
+  <circle cx="256" cy="225" r="145"
+          fill="#000000" opacity=".25" filter="url(#shadow)"/>
+
+  <!-- Engrenagem -->
+  <path
+    d="M256 75
+    L278 75 L288 103
+    L314 112 L338 96
+    L365 123 L349 147
+    L359 174 L388 184
+    L388 222 L359 232
+    L349 259 L365 283
+    L338 310 L314 294
+    L288 303 L278 332
+    L240 332 L230 303
+    L204 294 L180 310
+    L153 283 L169 259
+    L159 232 L130 222
+    L130 184 L159 174
+    L169 147 L153 123
+    L180 96 L204 112
+    L230 103 L240 75 Z"
+    fill="#A9C7E8"/>
+
+  <!-- Centro da engrenagem -->
+  <circle cx="259" cy="203" r="83" fill="#202630"/>
+  <circle cx="259" cy="203" r="66"
+          fill="none" stroke="#FFFFFF" stroke-width="9"/>
+
+  <!-- Esquadro de engenharia -->
+  <path d="M220 245 L220 153 L306 245 Z"
+        fill="none" stroke="#FFFFFF"
+        stroke-width="13" stroke-linejoin="round"/>
+
+  <path d="M239 226 L239 185 L279 226 Z"
         fill="#A9C7E8"/>
 
-  <text x="256" y="445"
+  <!-- Texto -->
+  <text x="256" y="425"
         text-anchor="middle"
         font-family="Arial, sans-serif"
-        font-size="49"
+        font-size="48"
         font-weight="bold"
-        fill="#FFFFFF">
-    ENEM
-  </text>
+        letter-spacing="4"
+        fill="#FFFFFF">ENGENHARIA</text>
+
 </svg>
