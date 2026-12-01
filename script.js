@@ -256,7 +256,7 @@ function showHome(){
     <div class="date" id="today"></div>
   </div>
 
-  <h1>Bem-Vindo, João! .</h1>
+  <h1>Bem-Vindo, João!</h1>
   <p class="subtitle">Organize seus estudos, acompanhe seu progresso e mantenha o foco no seu objetivo.</p>
 
   <section class="hero">
