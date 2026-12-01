@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plataforma Pedicina ENEM</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+
+            <div class="brand-area">
+                <div class="brand">
+                    Plataforma <span>Medicina</span>
+                    <br>
+                    ENEM
+                </div>
+
+                <p class="tagline">Meu caminho até a aprovação.</p>
+            </div>
+
+            <div class="navlabel">MENU PRINCIPAL</div>
+
+            <button class="navbtn active" data-page="home">
+                <span class="ico">⌂</span>
+                Início
+            </button>
+
+            <div class="navlabel">ÁREAS DE ESTUDO</div>
+
+            <div id="subjectNav"></div>
+
+            <div class="navlabel">PRÁTICA</div>
+
+            <button class="navbtn" data-page="redacao">
+                <span class="ico">✎</span>
+                Redação
+            </button>
+
+            <button class="navbtn" data-page="simulados">
+                <span class="ico">▤</span>
+                Simulados
+            </button>
+
+        </aside>
+
+        <main class="main" id="main"></main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
