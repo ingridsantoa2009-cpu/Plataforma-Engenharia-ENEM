@@ -651,15 +651,11 @@ let deferredPrompt = null;
 
 const installBtn = document.getElementById("installAppBtn");
 
-const appInstalado = "engenhariaEnemInstalado";
-
-// Verifica se está instalado
+// Verifica se já está instalado
 function verificarInstalacao() {
 
     const instalado =
-        window.matchMedia("(display-mode: standalone)").matches ||
-        window.navigator.standalone === true ||
-        localStorage.getItem(appInstalado) === "sim";
+        window.matchMedia("(display-mode: standalone)").matches;
 
     if (instalado && installBtn) {
         installBtn.style.display = "none";
@@ -676,10 +672,8 @@ window.addEventListener("beforeinstallprompt", (event) => {
 
 });
 
-// Detecta quando a instalação é concluída
+// Detecta quando a instalação termina
 window.addEventListener("appinstalled", () => {
-
-    localStorage.setItem(appInstalado, "sim");
 
     deferredPrompt = null;
 
@@ -689,13 +683,18 @@ window.addEventListener("appinstalled", () => {
 
 });
 
-// Botão de instalação
+// Clique no botão
 if (installBtn) {
 
     installBtn.addEventListener("click", async () => {
 
         if (!deferredPrompt) {
-            alert("A instalação ainda não está disponível.");
+
+            alert(
+                "A instalação ainda não está disponível. " +
+                "Aguarde o navegador reconhecer o aplicativo."
+            );
+
             return;
         }
 
@@ -704,11 +703,7 @@ if (installBtn) {
         const resultado = await deferredPrompt.userChoice;
 
         if (resultado.outcome === "accepted") {
-
-            localStorage.setItem(appInstalado, "sim");
-
             installBtn.style.display = "none";
-
         }
 
         deferredPrompt = null;
