@@ -1,4 +1,4 @@
-const CACHE_NAME = "medicina-enem-v1";
+const CACHE_NAME = "engenharia-enem-v1";
 
 const FILES_TO_CACHE = [
   "./",
