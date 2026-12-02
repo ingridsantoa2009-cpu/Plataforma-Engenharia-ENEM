@@ -651,9 +651,7 @@ let deferredPrompt = null;
 
 const installBtn = document.getElementById("installAppBtn");
 
-const appInstalado = "engenhariaEnemInstalado";
-
-// Verifica se está aberto como aplicativo
+// Verifica se está aberto como aplicativo instalado
 function estaEmModoApp() {
     return (
         window.matchMedia("(display-mode: standalone)").matches ||
@@ -662,31 +660,31 @@ function estaEmModoApp() {
     );
 }
 
-// Esconde o botão
-function esconderBotaoInstalacao() {
-    if (installBtn) {
+// Mostra ou esconde o botão
+function atualizarBotaoInstalacao() {
+
+    if (!installBtn) return;
+
+    if (estaEmModoApp()) {
         installBtn.classList.add("installed");
+    } else {
+        installBtn.classList.remove("installed");
     }
 }
 
-// Verifica instalação
-function verificarInstalacao() {
+// Verifica ao abrir o site
+atualizarBotaoInstalacao();
 
-    if (
-        estaEmModoApp() ||
-        localStorage.getItem(appInstalado) === "sim"
-    ) {
-        esconderBotaoInstalacao();
-    }
-}
+// Acompanha mudanças no modo de exibição
+const modoApp = window.matchMedia("(display-mode: standalone)");
 
-// Verifica ao abrir
-verificarInstalacao();
+modoApp.addEventListener("change", atualizarBotaoInstalacao);
 
 // Detecta quando o navegador permite instalar
 window.addEventListener("beforeinstallprompt", (event) => {
 
     event.preventDefault();
+
     deferredPrompt = event;
 
 });
@@ -694,11 +692,9 @@ window.addEventListener("beforeinstallprompt", (event) => {
 // Detecta instalação concluída
 window.addEventListener("appinstalled", () => {
 
-    localStorage.setItem(appInstalado, "sim");
-
     deferredPrompt = null;
 
-    esconderBotaoInstalacao();
+    atualizarBotaoInstalacao();
 
 });
 
@@ -708,21 +704,13 @@ if (installBtn) {
     installBtn.addEventListener("click", async () => {
 
         if (!deferredPrompt) {
-            alert("A instalação ainda não está disponível.");
+            alert("A instalação ainda não está disponível neste navegador.");
             return;
         }
 
         deferredPrompt.prompt();
 
-        const resultado = await deferredPrompt.userChoice;
-
-        if (resultado.outcome === "accepted") {
-
-            localStorage.setItem(appInstalado, "sim");
-
-            esconderBotaoInstalacao();
-
-        }
+        await deferredPrompt.userChoice;
 
         deferredPrompt = null;
 
