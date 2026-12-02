@@ -848,3 +848,6 @@ h1 {
 .sidebar .install-app-btn.installed {
     display: none !important;
 }
+.sidebar .install-app-btn.installed {
+    display: none !important;
+}
