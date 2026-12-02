@@ -653,19 +653,34 @@ const installBtn = document.getElementById("installAppBtn");
 
 const appInstalado = "engenhariaEnemInstalado";
 
-// Verifica se está instalado
-function verificarInstalacao() {
-
-    const instalado =
+// Verifica se está aberto como aplicativo
+function estaEmModoApp() {
+    return (
         window.matchMedia("(display-mode: standalone)").matches ||
-        window.navigator.standalone === true ||
-        localStorage.getItem(appInstalado) === "sim";
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        window.navigator.standalone === true
+    );
+}
 
-    if (instalado && installBtn) {
-        installBtn.style.display = "none";
+// Esconde o botão
+function esconderBotaoInstalacao() {
+    if (installBtn) {
+        installBtn.classList.add("installed");
     }
 }
 
+// Verifica instalação
+function verificarInstalacao() {
+
+    if (
+        estaEmModoApp() ||
+        localStorage.getItem(appInstalado) === "sim"
+    ) {
+        esconderBotaoInstalacao();
+    }
+}
+
+// Verifica ao abrir
 verificarInstalacao();
 
 // Detecta quando o navegador permite instalar
@@ -676,16 +691,14 @@ window.addEventListener("beforeinstallprompt", (event) => {
 
 });
 
-// Detecta quando a instalação é concluída
+// Detecta instalação concluída
 window.addEventListener("appinstalled", () => {
 
     localStorage.setItem(appInstalado, "sim");
 
     deferredPrompt = null;
 
-    if (installBtn) {
-        installBtn.style.display = "none";
-    }
+    esconderBotaoInstalacao();
 
 });
 
@@ -707,7 +720,7 @@ if (installBtn) {
 
             localStorage.setItem(appInstalado, "sim");
 
-            installBtn.style.display = "none";
+            esconderBotaoInstalacao();
 
         }
 
